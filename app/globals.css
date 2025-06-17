@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "./scrollbar-hide.css";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* Vibrant primary color - purple */
+    --primary: 267 75% 55%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Bright secondary color - teal */
+    --secondary: 180 100% 45%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    /* Accent color - pink */
+    --accent: 330 100% 65%;
+    --accent-foreground: 0 0% 98%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 267 75% 55%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Vibrant primary color - purple */
+    --primary: 267 75% 65%;
+    --primary-foreground: 240 5.9% 10%;
+
+    /* Bright secondary color - teal */
+    --secondary: 180 100% 50%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    /* Accent color - pink */
+    --accent: 330 100% 70%;
+    --accent-foreground: 240 5.9% 10%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 267 75% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+
+  .bg-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent))) 1;
+  }
+
+  .glow {
+    box-shadow: 0 0 10px rgba(var(--primary), 0.5), 0 0 20px rgba(var(--secondary), 0.3), 0 0 30px
+      rgba(var(--accent), 0.1);
+  }
+
+  .filter-none {
+    filter: none;
+  }
+
+  .saturate-200 {
+    filter: saturate(2);
+  }
+}
